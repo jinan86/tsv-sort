@@ -1,1 +1,2 @@
-({MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env),f=require('fs'),n=f.readdirSync(i)+'',a=(''+f.readFileSync(i+'/'+n)).split('\n'),a.pop(),a=a.map((r,j)=>[r.split('\t')[1].replace(/\d+/g,m=>m.padStart(99,0))+'\n',j/1e4,r]).sort().map(x=>x[2]),f.writeFileSync(o+'/'+n.slice(0,-2)+'out',a.join('\n')+'\n')
+({MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env),f=require('fs'),n=f.readdirSync(i)+'',a=(''+f.readFileSync(i+'/'+n)).split('\n'),a.pop()
+a=a.map((r,j)=>[r.split('\t')[1].replace(/\d+/g,m=>m.padStart(99,0))+'\t',j/1e4,r]).sort().map(x=>x[2]),f.writeFileSync(o+'/'+n.slice(0,-2)+'out',a.join('\n')+'\n')
